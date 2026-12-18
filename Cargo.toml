@@ -1,0 +1,47 @@
+[package]
+name = "jof-launcher"
+version = "0.4.7"
+edition = "2024"
+license = "GPL-2.0-only"
+description = "The Jedi of Freedom clan's launcher: installs, updates and starts JoF EternalJK and Sun JK, and fetches JoF content"
+build = "build.rs"
+
+[[bin]]
+name = "jof-launcher"
+path = "src/main.rs"
+
+[dependencies]
+# SJK's own JoF content code: the same manifest, hosts, checks and folder as SJK's card.
+sjk-jof-content = { git = "https://github.com/Sol-Vulpes/SJK", tag = "sjk-v2026.1102.1" }
+sjk-identity = { git = "https://github.com/Sol-Vulpes/SJK", rev = "093af1dc8ffd0115bb0dc3c80618c731cf1e3b1d" }
+# SJK's own server queries (masters, getinfo, getstatus), the same code as its browser.
+sjk-network = { git = "https://github.com/Sol-Vulpes/SJK", rev = "093af1dc8ffd0115bb0dc3c80618c731cf1e3b1d" }
+sjk-protocol = { git = "https://github.com/Sol-Vulpes/SJK", rev = "093af1dc8ffd0115bb0dc3c80618c731cf1e3b1d" }
+eframe = { version = "0.32", default-features = false, features = ["default_fonts", "glow", "wayland", "x11"] }
+tray-icon = "0.21"
+auto-launch = "0.5"
+rfd = "0.15"
+ureq = { version = "3", default-features = false, features = ["rustls", "gzip", "json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+flate2 = "1"
+tar = "0.4"
+directories = "6"
+raw-window-handle = "0.6"
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[build-dependencies]
+# Puts the icon into the Windows exe (build.rs).
+winresource = "0.1"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+gtk = "0.18"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = ["Win32_UI_WindowsAndMessaging", "Win32_Foundation"] }
+
+[profile.release]
+strip = true
+lto = "thin"
